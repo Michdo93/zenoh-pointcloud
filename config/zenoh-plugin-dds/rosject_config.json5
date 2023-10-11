@@ -46,7 +46,9 @@
       ////
       allow: [
         "/oak/points",
-        "/oak/stereo/camera_info"
+        "/oak/stereo/camera_info",
+        "tf",
+        "tf_static",
       ],
       ////
       //// deny:  1 or more regular regular expression matching the set of 'partition/topic-name' that must NOT be routed via zenoh.
