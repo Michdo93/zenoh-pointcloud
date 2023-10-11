@@ -47,8 +47,8 @@
       allow: [
         "/oak/points",
         "/oak/stereo/camera_info",
-        "/oak/stereo/image_raw",
-        "/oak/right/image_rect",
+        // "/oak/stereo/image_raw",
+        // "/oak/right/image_rect",
         "tf",
         "tf_static",
       ],
