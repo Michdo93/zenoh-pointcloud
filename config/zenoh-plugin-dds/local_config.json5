@@ -44,19 +44,10 @@
       ////           allow: ["cmd_vel", "rosout"]
       ////           allow: "cmd_vel|rosout"
       ////
-      // allow: [
-      //   "/camera/depth/camera_info",
-      //   "/camera/depth/color/points",
-      //   "/camera/depth/image_rect_raw",
-      //   "/camera/depth/metadata",
-      //   "/camera/color/image_raw",
-      //   "/camera/color/metadata",
-      //   "/camera/extrinsics/depth_to_color",
-      //   "/camera/extrinsics/depth_to_depth",
-      //   "/camera/imu",
-      //   "tf",
-      //   "tf_static",
-      // ],
+      allow: [
+        "/oak/points",
+        "/oak/stereo/camera_info"
+      ],
 
       ////
       //// deny:  1 or more regular regular expression matching the set of 'partition/topic-name' that must NOT be routed via zenoh.
