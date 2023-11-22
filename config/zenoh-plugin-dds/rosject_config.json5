@@ -44,7 +44,16 @@
       ////           allow: ["cmd_vel", "rosout"]
       ////           allow: "cmd_vel|rosout"
       ////
-      allow: ["oak/points", "oak/stereo/camera_info", "tf", "tf_static", "oak/rgb/camera_info", "oak/rgb/image_raw", "oak/stereo/image_raw", "out/draco"],
+      allow: [
+        "oak/points",
+        "oak/stereo/camera_info",
+        "tf",
+        "tf_static",
+        "oak/rgb/camera_info",
+        "oak/rgb/image_raw",
+        "oak/stereo/image_raw",
+        "out/draco",
+      ],
       ////
       //// deny:  1 or more regular regular expression matching the set of 'partition/topic-name' that must NOT be routed via zenoh.
       ////        By default, no partitions and no topics are denied.
@@ -66,7 +75,7 @@
       ////                    routed at no higher rate than the specified max frequency.
       ////                  - "float" is the maximum frequency in Hertz;
       ////                    if publication rate is higher, downsampling will occur when routing.
-      max_frequencies: ["/oak/points=2"],
+      // max_frequencies: ["/oak/points=2"],
 
       ////
       //// generalise_subs: A list of key expression to use for generalising subscriptions.
@@ -136,7 +145,7 @@
   ////
   connect: {
     endpoints: [
-      "tcp/79.153.77.129:7447",
+      "tcp/79.153.78.52:7447",
       // "<proto>/<ip>:<port>"
     ],
   },

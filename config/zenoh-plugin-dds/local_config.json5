@@ -19,7 +19,7 @@
       ////
       //// domain: The DDS Domain ID. By default set to 0, or to "$ROS_DOMAIN_ID" is this environment variable is defined.
       ////
-      domain: 0,
+      domain: 1,
 
       ////
       //// localhost_only: If set to true, the DDS discovery and traffic will occur only on the localhost interface (127.0.0.1).
@@ -44,14 +44,9 @@
       ////           allow: ["cmd_vel", "rosout"]
       ////           allow: "cmd_vel|rosout"
       ////
-      allow: [
-        "/oak/points",
-        "/oak/stereo/camera_info",
-        // "/oak/stereo/image_raw",
-        // "/oak/right/image_rect",
-        "tf",
-        "tf_static",
-      ],
+      // allow: [
+
+      // ],
 
       ////
       //// deny:  1 or more regular regular expression matching the set of 'partition/topic-name' that must NOT be routed via zenoh.
@@ -74,7 +69,7 @@
       ////                    routed at no higher rate than the specified max frequency.
       ////                  - "float" is the maximum frequency in Hertz;
       ////                    if publication rate is higher, downsampling will occur when routing.
-      max_frequencies: ["/oak/points=2"],
+      // max_frequencies: ["/oak/points=2"],
 
       ////
       //// generalise_subs: A list of key expression to use for generalising subscriptions.

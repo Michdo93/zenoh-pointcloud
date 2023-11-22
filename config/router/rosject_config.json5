@@ -16,7 +16,7 @@
   connect: {
     endpoints: [
       // "tcp/localhost:7447",
-      "tcp/79.153.77.129:7447",
+      "tcp/79.153.78.52:7447",
       // "<proto>/<address>"
     ],
   },
