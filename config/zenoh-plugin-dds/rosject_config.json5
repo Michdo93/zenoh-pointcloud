@@ -75,7 +75,7 @@
       ////                    routed at no higher rate than the specified max frequency.
       ////                  - "float" is the maximum frequency in Hertz;
       ////                    if publication rate is higher, downsampling will occur when routing.
-      max_frequencies: ["/camera/depth/color/points=2"],
+      //max_frequencies: ["/camera/depth/color/points=2"],
 
       ////
       //// generalise_subs: A list of key expression to use for generalising subscriptions.
