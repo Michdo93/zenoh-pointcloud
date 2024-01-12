@@ -8,31 +8,27 @@
     //// DDS related configuration
     //// All settings are optional and are unset by default - uncomment the ones you want to set
     ////
-    dds: {
+    ros2dds: {
       ////
       //// scope: A string added as prefix to all routed DDS topics when mapped to a zenoh resource.
       ////        This should be used to avoid conflicts when several distinct DDS systems using
       ////        the same topics names are routed via zenoh.
       ////
       // scope: "robot-1",
-
       ////
       //// domain: The DDS Domain ID. By default set to 0, or to "$ROS_DOMAIN_ID" is this environment variable is defined.
       ////
       domain: 0,
-
       ////
       //// localhost_only: If set to true, the DDS discovery and traffic will occur only on the localhost interface (127.0.0.1).
       ////                 By default set to false, unless the "ROS_LOCALHOST_ONLY=1" environment variable is defined.
       ////
       // localhost_only: true,
-
       ////
       //// group_member_id: A custom identifier for the bridge, that will be used in group management
       ////                  (if not specified, the zenoh UUID is used).
       ////
-      group_member_id: "depth-camera-rosject",
-
+      //group_member_id: "depth-camera-rosject",
       ////
       //// allow: 1 or more regular expression matching the set of 'partition/topic-name' that must be routed via zenoh.
       ////        By default, all partitions and topics are allowed.
@@ -54,6 +50,13 @@
       //   "oak/stereo/image_raw",
       //   "out/draco",
       // ],
+      allow: {
+        subscribers: [
+          "/camera/depth/color/points",
+          "/camera/depth/camera_info",
+          "/tf_static"
+        ],
+      },
       ////
       //// deny:  1 or more regular regular expression matching the set of 'partition/topic-name' that must NOT be routed via zenoh.
       ////        By default, no partitions and no topics are denied.
@@ -66,7 +69,6 @@
       ////           allow: "cmd_vel|rosout"
       ////
       //   deny: ["rosout"],
-
       ////
       //// max_frequencies: Specifies a list of maximum frequency of data routing over zenoh for a set of topics.
       ////                  The strings must have the format "<regex>=<float>":
@@ -75,25 +77,23 @@
       ////                    routed at no higher rate than the specified max frequency.
       ////                  - "float" is the maximum frequency in Hertz;
       ////                    if publication rate is higher, downsampling will occur when routing.
-      //max_frequencies: ["/camera/depth/color/points=2"],
-
+      //pub_max_frequencies: [
+      //  "/camera/depth/color/points=0.5"
+      //],
       ////
       //// generalise_subs: A list of key expression to use for generalising subscriptions.
       ////
       // generalise_subs: ["SUB1", "SUB2"],
-
       ////
       //// generalise_subs: A list of key expression to use for generalising publications.
       ////
       // generalise_subs: ["PUB1", "PUB2"],
-
       ////
       //// forward_discovery: When true, rather than creating a local route when discovering a local DDS entity,
       ////                    this discovery info is forwarded to the remote plugins/bridges.
       ////                    Those will create the routes, including a replica of the discovered entity.
       ////
-      forward_discovery: true,
-
+      //forward_discovery: true,
       ////
       //// reliable_routes_blocking: When true, the publications from a RELIABLE DDS Writer will be
       ////                           routed to zenoh using the CongestionControl::Block option.
@@ -103,16 +103,14 @@
       ////                           is used, meaning the route might drop some data in case of congestion.
       ////
       // reliable_routes_blocking: true,
-
       ////
       //// queries_timeout: A duration in seconds (default: 5.0 sec) that will be used as a timeout when the bridge
       ////                  queries any other remote bridge for discovery information and for historical data for TRANSIENT_LOCAL DDS Readers it serves
       ////                  (i.e. if the query to the remote bridge exceed the timeout, some historical samples might be not routed to the Readers,
       ////                  but the route will not be blocked forever).
       ////
-      queries_timeout: 15.0,
+      //queries_timeout: 15.0,
     },
-
     ////
     //// REST API configuration (active only if this part is defined)
     ////
@@ -124,32 +122,27 @@
     //   http_port: 8000,
     // },
   },
-
   ////
   //// zenoh related configuration (see zenoh documentation for more details)
   ////
-
   ////
   //// id: The identifier (as hex-string) that zenoh-bridge-dds must use. If not set, a random UUIDv4 will be used.
   //// WARNING: this id must be unique in your zenoh network.
   // id: "A00001",
-
   ////
   //// mode: The bridge's mode (peer or client)
   ////
-  //mode: "client",
-
+  mode: "peer",
   ////
   //// Which endpoints to connect to. E.g. tcp/localhost:7447.
   //// By configuring the endpoints, it is possible to tell zenoh which router/peer to connect to at startup.
   ////
   connect: {
     endpoints: [
-      "tcp/79.153.78.52:7447",
+      "tcp/79.153.73.247:7447",
       // "<proto>/<ip>:<port>"
     ],
   },
-
   ////
   //// Which endpoints to listen on. E.g. tcp/localhost:7447.
   //// By configuring the endpoints, it is possible to tell zenoh which are the endpoints that other routers,
