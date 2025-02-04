@@ -48,7 +48,7 @@
 
       // ],
       allow: {
-      	publishers: ["/camera/depth/color/points", "/camera/depth/camera_info"]
+      	publishers: ["/camera/depth/color/points", "/camera/depth/camera_info", "/tf_static"]
       },      
 
       ////
