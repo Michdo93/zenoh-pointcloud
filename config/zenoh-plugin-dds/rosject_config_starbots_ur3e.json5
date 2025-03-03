@@ -50,8 +50,9 @@
       //   "oak/stereo/image_raw",
       //   "out/draco",
       // ],
-      allow: ["/D415/aligned_depth_to_color/image_raw", "/D415/color/image_raw", "/D415/depth/image_rect_raw","/tf_static", "/chatter"],
-
+      allow: {
+        subscribers: ["/D415/aligned_depth_to_color/image_raw", "/D415/color/image_raw", "/D415/depth/image_rect_raw","/tf_static", "/chatter"],
+      },
       ////
       //// deny:  1 or more regular regular expression matching the set of 'partition/topic-name' that must NOT be routed via zenoh.
       ////        By default, no partitions and no topics are denied.

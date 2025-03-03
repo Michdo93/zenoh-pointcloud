@@ -47,8 +47,9 @@
       // allow: [
 
       // ],
-      allow: ["/D415/aligned_depth_to_color/image_raw", "/D415/color/image_raw", "/D415/depth/image_rect_raw","/tf_static", "/chatter"],
-       
+      allow: {
+        publishers: ["/D415/aligned_depth_to_color/image_raw", "/D415/color/image_raw", "/D415/depth/image_rect_raw","/tf_static", "/chatter"],
+      },
 
       ////
       //// deny:  1 or more regular regular expression matching the set of 'partition/topic-name' that must NOT be routed via zenoh.
@@ -71,7 +72,7 @@
       ////                    routed at no higher rate than the specified max frequency.
       ////                  - "float" is the maximum frequency in Hertz;
       ////                    if publication rate is higher, downsampling will occur when routing.
-      //// pub_max_frequencies: ["/camera/depth/color/points=1.5"],
+      pub_max_frequencies: ["/D415/aligned_depth_to_color/image_raw=1.5", "/D415/color/image_raw=1.5", "/D415/depth/image_rect_raw=1.5"],
 
       ////
       //// generalise_subs: A list of key expression to use for generalising subscriptions.
