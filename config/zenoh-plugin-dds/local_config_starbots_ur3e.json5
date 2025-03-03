@@ -48,7 +48,7 @@
 
       // ],
       allow: {
-      	publishers: ["/D415/*", "/tf_static"]
+      	publishers: ["/D415/aligned_depth_to_color/image_raw", "/D415/color/image_raw", "/D415/depth/image_rect_raw","/tf_static", "/chatter"]
       },      
 
       ////
@@ -88,7 +88,7 @@
       //// forward_discovery: When true, rather than creating a local route when discovering a local DDS entity,
       ////                    this discovery info is forwarded to the remote plugins/bridges.
       ////                    Those will create the routes, including a replica of the discovered entity.
-      ////
+      ////        
       //forward_discovery: true,
 
       ////
