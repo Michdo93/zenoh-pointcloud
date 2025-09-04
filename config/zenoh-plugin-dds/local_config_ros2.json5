@@ -19,7 +19,7 @@
       ////
       //// domain: The DDS Domain ID. By default set to 0, or to "$ROS_DOMAIN_ID" is this environment variable is defined.
       ////
-      domain: 1,
+      domain: 2,
 
       ////
       //// localhost_only: If set to true, the DDS discovery and traffic will occur only on the localhost interface (127.0.0.1).
@@ -48,7 +48,7 @@
 
       // ],
       allow: {
-      	publishers: ["/camera/depth/color/points", "/camera/depth/camera_info", "/tf_static"]
+      	publishers: ["/camera/color/image_raw","/camera/color/camera_info","/camera/depth/image_raw", "/camera/depth/camera_info", "/tf_static", "/tf"]
       },      
 
       ////
@@ -72,7 +72,7 @@
       ////                    routed at no higher rate than the specified max frequency.
       ////                  - "float" is the maximum frequency in Hertz;
       ////                    if publication rate is higher, downsampling will occur when routing.
-      pub_max_frequencies: ["/camera/depth/color/points=1.5"],
+      //pub_max_frequencies: ["/camera/depth/color/points=1.5"],
 
       ////
       //// generalise_subs: A list of key expression to use for generalising subscriptions.
@@ -144,6 +144,7 @@
   ////
   connect: {
     endpoints: [
+      //"tcp/fc94:1e0a:2d3e:d838:2c6d:e5e6:61fd:4ed6:7447",
       //   "tcp/79.153.77.214:7447",
       // "<proto>/<ip>:<port>"
     ],
@@ -156,7 +157,8 @@
   ////
   listen: {
     endpoints: [
-      "tcp/0.0.0.0:7447",
+      "tcp/[fc94:14eb:d930:4c4b:8fb:dc77:8c7a:e97b]:7447",
+      //"tcp/0.0.0.0:7447",
       // "<proto>/<ip>:<port>"
     ],
   },
