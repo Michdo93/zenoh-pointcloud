@@ -18,7 +18,7 @@
       ////
       //// domain: The DDS Domain ID. By default set to 0, or to "$ROS_DOMAIN_ID" is this environment variable is defined.
       ////
-      domain: 1,
+      domain: 0,
       ////
       //// localhost_only: If set to true, the DDS discovery and traffic will occur only on the localhost interface (127.0.0.1).
       ////                 By default set to false, unless the "ROS_LOCALHOST_ONLY=1" environment variable is defined.
@@ -51,7 +51,17 @@
       //   "out/draco",
       // ],
       allow: {
-        subscribers: ["/D415/aligned_depth_to_color/image_raw", "/D415/color/image_raw", "/D415/depth/image_rect_raw","/tf_static", "/chatter"],
+        subscribers: [
+          "/D415/aligned_depth_to_color/image_raw",
+          "/D415/aligned_depth_to_color/camera_info",
+          "/D415/color/image_raw",
+          "/D415/color/camera_info",
+          "/D415/depth/image_rect_raw",
+          "/D415/depth/camera_info",
+          "/D415/extrinsics/depth_to_color",
+          "/tf_static",
+          "/tf"
+        ],
       },
       ////
       //// deny:  1 or more regular regular expression matching the set of 'partition/topic-name' that must NOT be routed via zenoh.
@@ -135,7 +145,7 @@
   ////
   connect: {
     endpoints: [
-      "tcp/zenoh-server.theconstruct.ai:7448",
+      "tcp/[fc94:cf85:1eb6:a25b:ec7f:da61:9c03:51bc]:7447",
       // "<proto>/<ip>:<port>"
     ],
   },
@@ -146,7 +156,7 @@
   ////
   listen: {
     endpoints: [
-      "tcp/0.0.0.0:7448",
+      //"tcp/0.0.0.0:7448",
       // "<proto>/<ip>:<port>"
     ],
   },
