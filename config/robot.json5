@@ -250,9 +250,8 @@
   listen: {
     endpoints: [
       // Listen only on Husarnet's VPN (hnet0) interface to avoid conflicts with other Zenoh bridges in the same network
-      "tcp/auto:7447",
-    ],
-    iface: "hnet0"
+      "tcp/[husarnet-local]:7447",
+    ]
   },
 
   ////
