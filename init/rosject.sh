@@ -2,4 +2,4 @@
 trap "killall zenohd; exit" SIGINT SIGTERM
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
-zenoh-bridge-ros2dds -c $SCRIPT_DIR/../config/zenoh-plugin-dds/rosject_config_starbots_ur3e.json5
+zenoh-bridge-ros2dds -c $SCRIPT_DIR/../config/rosject.json5
