@@ -75,7 +75,7 @@
       ////               Use 'deny' to allow all except the specified interfaces. If an interface type is set to an empty list
       ////               or is not specified at all, it means that ALL such interface are allowed.
 
-      For RealSense, only allow camera and tf/tf_static publishers
+      // For RealSense, only allow camera and tf/tf_static publishers
       allow: {
         publishers: ["/camera.*", "/tf.*"],
         // subscribers: [".*/cmd_vel"],
