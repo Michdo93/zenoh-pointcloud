@@ -85,23 +85,7 @@
         // action_clients: [],
       },
       // Filter out unnecessary traffic for better performance
-      deny: {
-        publishers: [
-          "/rosout",               // Reduce logging traffic
-          "/parameter_events",     // Reduce parameter events
-          ".*/bond"                // Filter bond messages
-        ],
-        subscribers: [
-          "/rosout"                // No need to route rosout subscriptions
-        ],
-        service_servers: [
-          ".*/describe_parameters", // Reduce parameter introspection
-          ".*/get_parameter_types"
-        ],
-        service_clients: [],
-        action_servers: [],
-        action_clients: []
-      },
+
       // deny: {
       //   publishers: ["/rosout", "/parameter_events"],
       //   subscribers: ["/rosout"],
