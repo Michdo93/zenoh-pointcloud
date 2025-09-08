@@ -269,7 +269,7 @@
   connect: {
     endpoints: [
       // Connect to robot router on IPv6 interface (hnet0 IPv6 address)
-      "tcp/[fc94:6f30:639c:93ac:a5e:5cd7:7ccc:595e]:7447",
+      "tcp/[REPLACE WITH HUSARNET'S IPV6]:7447",
     ]
   },
 
