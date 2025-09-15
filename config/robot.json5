@@ -77,7 +77,8 @@
 
       // For RealSense, only allow camera and tf/tf_static publishers
       allow: {
-        publishers: ["/camera.*", "/tf.*"],
+        publishers: ["/D415/color/image_raw","/D415/color/camera_info","/D415/depth/camera_info","/D415/depth/image_rect_raw","/D415/aligned_depth_to_color/image_raw","/tf_static*"],
+        //publishers: ["/D415/color/image_raw","/D415/color/camera_info","/D415/depth/color/points","/D415/depth/camera_info","/tf_static*"],
         // subscribers: [".*/cmd_vel"],
         // service_servers: [".*/.*_parameters"],
         // service_clients: [],
@@ -129,16 +130,20 @@
       ////
       // Limit high-frequency topics to prevent network congestion
       pub_max_frequencies: [
-        "/tf=30",              // Transform data at 30Hz max
+        //"/tf=30",              // Transform data at 30Hz max
         "/tf_static=1",        // Static transforms rarely change
-        "/camera/depth/color/points=1.5" // Point cloud at 1.5Hz max
+        //"/D415/depth/color/points=1.5", // Point cloud at 1.5Hz max
+        "/D415/depth/image_rect_raw=1.5",
+        "/D415/color/image_raw=1.5"
         ],
 
       // Set priorities for critical topics
       pub_priorities: [
-        "/camera/depth/color/points=1:express",     // Highest priority for point cloud
+        "/D415/depth/color/points=1:express",     // Highest priority for point cloud
+        "/D415/depth/image_rect_raw=1:express",
+        //"/D415/color/image_raw=1:express",
         "/tf_static=2:express",         // Transform data high priority
-        "/tf=2:express"                 // Transform data high priority
+        //"/tf=2:express"                 // Transform data high priority
       ],
 
 
