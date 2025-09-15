@@ -123,28 +123,12 @@
       ////                           routed to zenoh using the CongestionControl::Block option.
       ////                           For router, set to true to ensure reliable delivery
       ////
-      reliable_routes_blocking: true,
+      reliable_routes_blocking: false,
 
       ////
       //// Performance optimizations for router role
       ////
       // Limit high-frequency topics to prevent network congestion
-      pub_max_frequencies: [
-        //"/tf=30",              // Transform data at 30Hz max
-        "/tf_static=1",        // Static transforms rarely change
-        //"/D415/depth/color/points=1.5", // Point cloud at 1.5Hz max
-        "/D415/depth/image_rect_raw=1.5",
-        "/D415/color/image_raw=1.5"
-        ],
-
-      // Set priorities for critical topics
-      pub_priorities: [
-        "/D415/depth/color/points=1:express",     // Highest priority for point cloud
-        "/D415/depth/image_rect_raw=1:express",
-        //"/D415/color/image_raw=1:express",
-        "/tf_static=2:express",         // Transform data high priority
-        //"/tf=2:express"                 // Transform data high priority
-      ],
 
 
 
