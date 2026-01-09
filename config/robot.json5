@@ -77,7 +77,7 @@
 
       // For RealSense, only allow camera and tf/tf_static publishers
       allow: {
-        publishers: ["/camera.*", "/tf.*"],
+        publishers: ["/camera/depth/color/points", "/camera/depth/camera_info", "/tf", "/tf_static"],
         // subscribers: [".*/cmd_vel"],
         // service_servers: [".*/.*_parameters"],
         // service_clients: [],
@@ -122,7 +122,7 @@
       ////                           routed to zenoh using the CongestionControl::Block option.
       ////                           For router, set to true to ensure reliable delivery
       ////
-      reliable_routes_blocking: true,
+      reliable_routes_blocking: false,
 
       ////
       //// Performance optimizations for router role
@@ -136,9 +136,9 @@
 
       // Set priorities for critical topics
       pub_priorities: [
-        "/camera/depth/color/points=1:express",     // Highest priority for point cloud
-        "/tf_static=2:express",         // Transform data high priority
-        "/tf=2:express"                 // Transform data high priority
+        "/camera/depth/color/points=1",     // Highest priority for point cloud
+        "/tf_static=2",         // Transform data high priority
+        "/tf=2"                 // Transform data high priority
       ],
 
 
